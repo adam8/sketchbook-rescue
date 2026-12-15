@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1e8d8">
+  <meta name="description" content="A side-scrolling arcade rescue game drawn from a sketchbook.">
+  <title>Sketchbook Rescue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23392336'/%3E%3Cpath d='M8 27 20 8l12 19-12-4z' fill='%23dedf77'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M7 25C10 15 15 10 27 7l6 7c-3 10-10 16-22 19z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m8 25 24-11M12 31l17-10M11 19l18-9m-6-6v6m-3-3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Sketchbook <strong>Rescue</strong></span>
+      </div>
+      <div class="utilities">
+        <button id="sound" class="icon-button" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle sound (M)">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="mute-line" d="m5 20 15-16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Sound <span id="sound-state">on</span></span>
+        </button>
+        <button id="pause" class="icon-button pause-button" type="button" aria-label="Pause game" title="Pause (Esc)" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12m6-12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="cabinet" aria-label="Sketchbook Rescue arcade game" data-mode="intro">
+      <canvas id="screen" width="1200" height="620" tabindex="-1" aria-label="Side-scrolling flight over an alien landscape"></canvas>
+      <div class="stage-trim" aria-hidden="true"></div>
+      <div class="hud" id="hud" hidden>
+        <div class="hud-block"><span>Hull</span><div class="hull-pips" id="hull" aria-label="4 hull points"></div></div>
+        <canvas id="radar" width="248" height="36" aria-label="Radar showing the ship, rescue pad, and stranded crew"></canvas>
+        <div class="hud-block hud-rescue"><span>Rescued</span><strong id="rescued">0 / 3</strong></div>
+      </div>
+      <div id="signal" class="signal" role="status" hidden></div>
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <p id="eyebrow" class="eyebrow"><span aria-hidden="true"></span> Rescue mission</p>
+          <h1 id="headline">Sketchbook<br><em>Rescue</em></h1>
+          <p id="mission" class="mission">Four crew are stranded in the canyon. Bring three back to the landing pad before the aliens take them.</p>
+          <button id="action" class="action" type="button">
+            <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="m5 3 10 6-10 6z"/></svg>
+            <span id="action-label">Launch mission</span>
+          </button>
+        </div>
+      </div>
+      <div class="touch-controls" id="touch-controls" aria-label="Touch flight controls" hidden>
+        <div class="touch-pad">
+          <button data-key="ArrowUp" aria-label="Fly up">↑</button>
+          <button data-key="ArrowLeft" aria-label="Fly left">←</button>
+          <button data-key="ArrowDown" aria-label="Fly down">↓</button>
+          <button data-key="ArrowRight" aria-label="Fly right">→</button>
+        </div>
+        <button data-key="Space" class="touch-fire" aria-label="Fire">Fire</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="bindings" aria-label="Keyboard controls">
+        <div class="binding"><span class="arrows"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="wasd">/ <kbd>WASD</kbd></span><span>Fly</span></div>
+        <div class="binding"><kbd>SPACE</kbd><span>Fire</span></div>
+        <div class="binding"><kbd>ESC</kbd><span>Pause</span></div>
+      </div>
+      <span class="art-credit"><span aria-hidden="true"></span> From the sketchbook</span>
+    </footer>
+  </main>
+</body>
+</html>
